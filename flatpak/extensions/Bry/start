@@ -1,0 +1,21 @@
+#!/bin/sh
+# Started by a Flatpak browser (native messaging), inside the browser's own
+# sandbox, from where Flatpak deploys this extension on the host.
+#
+# BryNativeModule initializes a Firefox NSS profile before it lists the
+# certificates of the PKCS#11 modules. The browser's sandbox has no such
+# profile, so the module gets a private home inside the browser's state
+# folder, with the empty profile this extension carries (an empty NSS
+# database, never the user's).
+D=$(dirname "$(readlink -f "$0")")
+state="${XDG_STATE_HOME:-$HOME/.local/state}"
+home="$state/bry"
+profile="$home/.mozilla/firefox/bry.default"
+if [ ! -f "$profile/cert9.db" ]; then
+    mkdir -p "$profile" || exit 1
+    cp "$D/nss/cert9.db" "$D/nss/key4.db" "$profile/" || exit 1
+    sed "s|configdir='sql:[^']*'|configdir='sql:$profile'|" "$D/nss/pkcs11.txt" > "$profile/pkcs11.txt" || exit 1
+    printf '%s\n' '[Profile0]' 'Name=bry' 'IsRelative=1' 'Path=bry.default' 'Default=1' > "$home/.mozilla/firefox/profiles.ini" || exit 1
+fi
+export HOME="$home"
+exec "$D/extra/BryNativeModule" "$@"

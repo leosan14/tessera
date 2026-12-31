@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>io.github.pedrohqb.Tessera.Signer.Bry</id>
+  <extends>io.github.pedrohqb.Tessera</extends>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Bry Assinatura Digital</name>
+  <summary>Bry's Assinatura Digital no Navegador for Tessera's tokens in Flatpak browsers</summary>
+  <summary xml:lang="pt-BR">Assinatura Digital no Navegador (Bry) para os tokens do Tessera nos navegadores Flatpak</summary>
+  <developer id="br.com.bry">
+    <name>Bry Tecnologia</name>
+  </developer>
+  <url type="homepage">https://www.bry.com.br/</url>
+  <url type="bugtracker">https://github.com/pedrohqb/tessera/issues</url>
+  <url type="vcs-browser">https://github.com/pedrohqb/tessera/tree/main/flatpak/extensions/Bry</url>
+  <description>
+    <p>Assinatura Digital no Navegador is the program behind Bry's browser plugin, which sites use to sign and authenticate with a digital certificate.</p>
+    <p>With this extension, the Flatpak browsers Tessera sets up (Firefox, Chromium, Google Chrome, Microsoft Edge and Brave) run the plugin's program inside their own sandbox, and it signs with Tessera's tokens through the system's p11-kit server: no distrobox, no packages installed on the system.</p>
+    <p>Tessera does not run it. After installing and restarting Tessera, its Web signers section shows, for each browser, the one command that lets the browser start the program (run once in a terminal). Then restart the browser, install the plugin's extension from its store if it is not there yet and, in the plugin's popup, in the "Pkcs11" tab, add <code>/usr/lib/x86_64-linux-gnu/pkcs11/p11-kit-client.so</code> once.</p>
+    <p>This extension installs the program from the vendor's official Linux package, downloaded at install time and checked against a pinned checksum. Only its binary is taken: no install script runs. Assinatura Digital no Navegador is closed source and not made or endorsed by Tessera's author.</p>
+  </description>
+  <releases>
+    <release version="2.12.8" date="2026-12-22"/>
+  </releases>
+</component>

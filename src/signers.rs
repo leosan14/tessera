@@ -148,6 +148,12 @@ pub const KNOWN: &[Known] = &[
         vendor: "Certisign",
         used_by: "Certisign's signing portals",
     },
+    Known {
+        folder: "Bry",
+        name: "Bry Assinatura Digital",
+        vendor: "Bry Tecnologia",
+        used_by: "Sites that use Bry's Assinatura Digital no Navegador plugin",
+    },
 ];
 
 /// The known signers that are not installed.
@@ -503,7 +509,7 @@ mod tests {
             assert!(!s.chrome_extensions.is_empty() && !s.firefox_extensions.is_empty());
             n += 1;
         }
-        assert_eq!(n, 3);
+        assert_eq!(n, 4);
     }
 
     #[test]

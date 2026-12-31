@@ -1,0 +1,15 @@
+# Bry Assinatura Digital no Navegador, a Tessera web signer extension
+# (io.github.pedrohqb.Tessera.Signer.Bry). Tessera reads this to show
+# the browsers' steps; the browsers run `start` (paths are relative to this
+# folder). See docs/signers.md.
+name = "Bry Assinatura Digital"
+vendor = "Bry Tecnologia"
+# The native messaging host: its name and the browser extensions allowed to
+# start it, as in the vendor's own manifests.
+host = "com.bry.extension"
+exec = "start"
+# The Chrome Web Store's extension.
+chrome_extensions = ["mbpaklahifpfndjiefdfjhmkefppocfm"]
+firefox_extensions = ["extension@bry.com.br"]
+# Its dialogs are GTK 3, which draws on Wayland too.
+firefox_x11 = false

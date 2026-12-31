@@ -1,0 +1,67 @@
+# Bry Assinatura Digital no Navegador, a Tessera web signer extension:
+# mounted at /app/lib/tessera/signers/Bry by Tessera's extension point
+# (io.github.pedrohqb.Tessera.Signer, flatpak/io.github.pedrohqb.Tessera.yml).
+# Tessera does not run it: the Flatpak browsers do, by native messaging,
+# from where Flatpak deploys the extension on the host (see docs/signers.md).
+# The vendor's package is downloaded at install time (extra-data) and
+# checked against this sha256 pin, then unpacked by apply_extra.sh into
+# extra/. FlatPark's registry entry builds from the same files.
+id: io.github.pedrohqb.Tessera.Signer.Bry
+branch: stable
+runtime: io.github.pedrohqb.Tessera
+runtime-version: stable
+sdk: org.gnome.Sdk//51
+build-extension: true
+separate-locales: false
+modules:
+  - name: bry
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 signer.toml -t ${FLATPAK_DEST}
+      - install -Dm755 start -t ${FLATPAK_DEST}
+      - install -Dm755 apply_extra.sh ${FLATPAK_DEST}/bin/apply_extra
+      # An empty NSS profile, copied into the browser's state folder by
+      # `start`: BryNativeModule initializes one before it lists the
+      # certificates of the PKCS#11 modules.
+      - install -Dm644 nss-cert9.db ${FLATPAK_DEST}/nss/cert9.db
+      - install -Dm644 nss-key4.db ${FLATPAK_DEST}/nss/key4.db
+      - install -Dm644 nss-pkcs11.txt ${FLATPAK_DEST}/nss/pkcs11.txt
+      - install -Dm644 io.github.pedrohqb.Tessera.Signer.Bry.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+      # The vendor's icon (from its browser extension), shown in Tessera's
+      # window next to the signer.
+      - install -Dm644 io.github.pedrohqb.Tessera.Signer.Bry.png ${FLATPAK_DEST}/icon.png
+      # The library the user adds in the Bry plugin's "Pkcs11" tab, pointing
+      # at p11-kit's client in the browser's own runtime (a dangling link
+      # anywhere else), which reaches Tessera's tokens through the system's
+      # p11-kit server.
+      - mkdir -p ${FLATPAK_DEST}/lib
+      - ln -s /usr/lib/x86_64-linux-gnu/pkcs11/p11-kit-client.so ${FLATPAK_DEST}/lib/libbry-p11.so
+    sources:
+      # Bry's server sends its current package, which is also the only one it
+      # keeps: a new release changes the sha256 here, and the weekly download
+      # check says so.
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: bry.deb
+        only-arches:
+          - x86_64
+        url: https://www.bry.com.br/downloads/extension/v2/linux/ExtensionModule.deb
+        sha256: 1c64c6b35dc3940e3dc31f83dd58a1592bd0d0dcdf8e7a59cd72d755384a589c
+        size: 3308508
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: signer.toml
+      - type: file
+        path: start
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: nss-cert9.db
+      - type: file
+        path: nss-key4.db
+      - type: file
+        path: nss-pkcs11.txt
+      - type: file
+        path: io.github.pedrohqb.Tessera.Signer.Bry.metainfo.xml
+      - type: file
+        path: io.github.pedrohqb.Tessera.Signer.Bry.png

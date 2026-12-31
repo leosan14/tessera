@@ -62,6 +62,7 @@ To add a line, open an issue with the **Compatibility report** template (or tell
 | Bluefin (GNOME) | SafeSign, the older GD Burti (StarSign Crypto USB Token), through the SafeSign extension from FlatPark with the registry fix of November 18 | `pkcs11-tool` through the host's p11-kit, and PJeOffice Pro | Signs (SHA-256 and MD5 digests with RSA-PKCS; login to PJe). Before, every signature failed with `CKR_DEVICE_ERROR` ([History](history.md) item 68) |
 | NixOS 26.05 | a real token (type not recorded) | Tessera's test build with the NixOS changes (after 0.4.8, [History](history.md) item 70), with the README's `configuration.nix` lines | Signs |
 | NixOS 26.05 | a real token (type not recorded) | Web PKI and WebSigner from Tessera's extensions, in native browsers through the module now in `docs/nixos/web-signers.nix` (then part of nixos-adv-br) | Work |
+| Bazzite 45 (KDE Plasma, Wayland) | SafeSign (GD StarSign CUT S), through Tessera 0.4.10 | Bry Assinatura Digital as an extension (test build), Google Chrome 159 (Flatpak) | Lists the certificate and signs (PIN dialog, signature checked against the certificate); the p11-kit path is added once in the plugin's Pkcs11 tab |
 | KDE Plasma (CachyOS) | a real token (type not recorded) | Web PKI and WebSigner, vendors' official packages, native browsers | Work with p11-kit's library (`/lib/libp11-kit.so`, the same module as `p11-kit-proxy.so` there) added by hand under the plugin's custom options |
 
 Not yet confirmed by hand:
@@ -71,4 +72,5 @@ Not yet confirmed by hand:
 - **Undoing the ePass2003 extension's setup** from the rows of the driver switched off: the rows are checked by the window test; the commands were run by hand before the rows existed. In 0.4.6 and 0.4.7 the card service row did not show with the published extension, whose `driver.toml` had no `usb_id` (fixed in 0.4.8; the extension on FlatPark has had it since later that November).
 - **The ePass2003 extension** beyond the first session: unplugging and plugging the token back with Tessera open, a reboot, suspend; Flatpak older than 1.15.11 (`--device=all`); distributions other than Bluefin.
 - **RemoteID** (see [Drivers](drivers.md#remoteid)): listed as experimental; not yet tried with a real account.
+- **Bry Assinatura Digital** in Firefox, Chromium, Edge and Brave (Flatpak): tried with Google Chrome only; the extension's `start` also covers the others, but Firefox's profile-less sandbox and the other runtimes were not tried.
 - **Snap** packages (Ubuntu's Firefox and Chromium): not supported.

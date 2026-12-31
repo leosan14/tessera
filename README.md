@@ -28,7 +28,7 @@ Os tokens ficam disponíveis para estes aplicativos, em Flatpak ou instalados pe
 | Aplicativo | Para quê |
 |---|---|
 | PJeOffice Pro e Assinador SERPRO | assinar no PJe e documentos em geral |
-| Firefox, Chromium, Google Chrome, Microsoft Edge e Brave | entrar com certificado em sites como Projudi e eproc; com os [assinadores web](#web-pki-e-websigner), assinar no e-SAJ e nos sites que usam Web PKI ou WebSigner |
+| Firefox, Chromium, Google Chrome, Microsoft Edge e Brave | entrar com certificado em sites como Projudi e eproc; com os [assinadores web](#web-pki-e-websigner), assinar no e-SAJ e nos sites que usam Web PKI, WebSigner ou a extensão da Bry |
 | Papers, Okular, JSignPdf e Master PDF Editor | assinar PDF e conferir assinaturas |
 | LibreOffice | assinar documentos e PDFs exportados |
 | Thunderbird e Evolution | e-mail assinado e cifrado (S/MIME) |
@@ -162,12 +162,13 @@ Enquanto faltar alguma, o Tessera não carrega o driver. Feitas as duas, as linh
 
 #### 4. Instalar os assinadores web (se precisar)
 
-O **Lacuna Web PKI**, o **Softplan WebSigner** (exigido pelo e-SAJ) e o **Certisign WebSigner** (portais de assinatura da Certisign) são plugins de navegador com um programa por trás. Nos navegadores em Flatpak, cada um é uma extensão do Tessera. Instale só os que usar, do mesmo jeito que o driver: pela loja (os nomes são **Lacuna Web PKI**, **Softplan WebSigner** e **Certisign WebSigner**) ou pelo terminal, na mesma instalação do Tessera (`--user` ou `--system`):
+O **Lacuna Web PKI**, o **Softplan WebSigner** (exigido pelo e-SAJ), o **Certisign WebSigner** (portais de assinatura da Certisign) e o **Bry Assinatura Digital** (a extensão *Assinatura Digital no Navegador* da Bry) são plugins de navegador com um programa por trás. Nos navegadores em Flatpak, cada um é uma extensão do Tessera. Instale só os que usar, do mesmo jeito que o driver: pela loja (os nomes são **Lacuna Web PKI**, **Softplan WebSigner**, **Certisign WebSigner** e **Bry Assinatura Digital**) ou pelo terminal, na mesma instalação do Tessera (`--user` ou `--system`):
 
 ```bash
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.WebPKI
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.SoftplanWebSigner
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.CertisignWebSigner
+flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.Bry
 ```
 
 Depois, reinicie o Tessera pelo menu e configure cada navegador (veja [Web PKI e WebSigner](#web-pki-e-websigner), em Uso). Nos navegadores nativos, as extensões não são necessárias, salvo no NixOS, onde o módulo dos assinadores roda os programas a partir delas (instale-as com `--system`).
@@ -207,7 +208,7 @@ No Fedora e derivados, o próprio sistema já faz isso, e os aplicativos nativos
 
 #### Web PKI e WebSigner
 
-- **Nos navegadores em Flatpak** (Firefox, Chromium, Chrome, Edge e Brave), com as extensões instaladas ([passo 4](#4-instalar-os-assinadores-web-se-precisar)), a seção **Assinadores web** da janela (página Aplicativos, aba Flatpak) mostra, para cada navegador, um comando para rodar uma vez no terminal (botão de copiar). Depois, reinicie o navegador, instale a extensão do plugin na loja do navegador, se ainda não tiver, e marque uma vez, nas configurações do plugin, **"Dispositivos SafeSign AET"** (Web PKI e WebSigner da Softplan, aba "Cripto Dispositivos") ou **"SafeSign"** (WebSigner da Certisign). O passo 1 do navegador, na mesma página, precisa estar feito. Detalhes em [docs/signers.md](docs/signers.md).
+- **Nos navegadores em Flatpak** (Firefox, Chromium, Chrome, Edge e Brave), com as extensões instaladas ([passo 4](#4-instalar-os-assinadores-web-se-precisar)), a seção **Assinadores web** da janela (página Aplicativos, aba Flatpak) mostra, para cada navegador, um comando para rodar uma vez no terminal (botão de copiar). Depois, reinicie o navegador, instale a extensão do plugin na loja do navegador, se ainda não tiver, e marque uma vez, nas configurações do plugin, **"Dispositivos SafeSign AET"** (Web PKI e WebSigner da Softplan, aba "Cripto Dispositivos") ou **"SafeSign"** (WebSigner da Certisign). No Bry, abra o popup da extensão, aba **"Pkcs11"**, e acrescente uma vez o caminho `/usr/lib/x86_64-linux-gnu/pkcs11/p11-kit-client.so` (o `lib/libbry-p11.so` da extensão é um link para ele). O passo 1 do navegador, na mesma página, precisa estar feito. Detalhes em [docs/signers.md](docs/signers.md).
 - **Nos navegadores nativos**, não é preciso nada disso: use os pacotes oficiais ([Web PKI](https://get.webpkiplugin.com/) e [WebSigner](https://websigner.softplan.com.br/)). No plugin, em "Cripto Dispositivos" → "Opções personalizadas", acrescente o caminho do p11-kit da sua distribuição. As chaves "Tokens SafeNet" e "Dispositivos SafeSign AET" podem ficar desligadas.
 
   | Distribuição | Caminho |
@@ -264,7 +265,7 @@ The tokens are available to these apps, as Flatpaks or installed from the distri
 | App | For |
 |---|---|
 | PJeOffice Pro and Assinador SERPRO | signing in PJe and documents in general |
-| Firefox, Chromium, Google Chrome, Microsoft Edge and Brave | certificate login on sites such as Projudi and eproc; with the [web signers](#web-pki-and-websigner), sign on e-SAJ and on sites that use Web PKI or WebSigner |
+| Firefox, Chromium, Google Chrome, Microsoft Edge and Brave | certificate login on sites such as Projudi and eproc; with the [web signers](#web-pki-and-websigner), sign on e-SAJ and on sites that use Web PKI, WebSigner or Bry's extension |
 | Papers, Okular, JSignPdf and Master PDF Editor | signing PDFs and checking signatures |
 | LibreOffice | signing documents and exported PDFs |
 | Thunderbird and Evolution | signed and encrypted e-mail (S/MIME) |
@@ -394,12 +395,13 @@ Until both are done, Tessera does not load the driver. Once they are, the rows g
 
 #### 4. Install the web signers (if you need them)
 
-**Lacuna Web PKI**, **Softplan WebSigner** (required by e-SAJ) and **Certisign WebSigner** (Certisign's signing portals) are browser plugins with a program behind them. In Flatpak browsers, each is an extension of Tessera. Install only the ones you use, the same way as the driver: from the app store (the names are **Lacuna Web PKI**, **Softplan WebSigner** and **Certisign WebSigner**) or from a terminal, in the same installation as Tessera (`--user` or `--system`):
+**Lacuna Web PKI**, **Softplan WebSigner** (required by e-SAJ), **Certisign WebSigner** (Certisign's signing portals) and **Bry Assinatura Digital** (Bry's *Assinatura Digital no Navegador* plugin) are browser plugins with a program behind them. In Flatpak browsers, each is an extension of Tessera. Install only the ones you use, the same way as the driver: from the app store (the names are **Lacuna Web PKI**, **Softplan WebSigner**, **Certisign WebSigner** and **Bry Assinatura Digital**) or from a terminal, in the same installation as Tessera (`--user` or `--system`):
 
 ```bash
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.WebPKI
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.SoftplanWebSigner
 flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.CertisignWebSigner
+flatpak --system install flatpark io.github.pedrohqb.Tessera.Signer.Bry
 ```
 
 Then restart Tessera from its menu and set up each browser (see [Web PKI and WebSigner](#web-pki-and-websigner), under Usage). Native browsers do not need the extensions, except on NixOS, where the web signers module runs the programs from them (install them with `--system`).
@@ -437,7 +439,7 @@ On Fedora and its derivatives, the system itself already does this, and native a
 
 #### Web PKI and WebSigner
 
-- **In Flatpak browsers** (Firefox, Chromium, Chrome, Edge and Brave), with the extensions installed ([step 4](#4-install-the-web-signers-if-you-need-them)), the window's **Web signers** section (Apps page, Flatpak tab) shows, for each browser, a command to run once in a terminal (copy button). Then restart the browser, install the plugin's extension from the browser's store if it is not there yet and tick once, in the plugin's settings, **"Dispositivos SafeSign AET"** (Web PKI and Softplan's WebSigner, "Cripto Dispositivos" tab) or **"SafeSign"** (Certisign's WebSigner). The browser's step 1, on the same page, must be done. Details in [docs/signers.md](docs/signers.md).
+- **In Flatpak browsers** (Firefox, Chromium, Chrome, Edge and Brave), with the extensions installed ([step 4](#4-install-the-web-signers-if-you-need-them)), the window's **Web signers** section (Apps page, Flatpak tab) shows, for each browser, a command to run once in a terminal (copy button). Then restart the browser, install the plugin's extension from the browser's store if it is not there yet and tick once, in the plugin's settings, **"Dispositivos SafeSign AET"** (Web PKI and Softplan's WebSigner, "Cripto Dispositivos" tab) or **"SafeSign"** (Certisign's WebSigner). For Bry, open the extension's popup, **"Pkcs11"** tab, and add `/usr/lib/x86_64-linux-gnu/pkcs11/p11-kit-client.so` once (the extension's `lib/libbry-p11.so` is a link to it). The browser's step 1, on the same page, must be done. Details in [docs/signers.md](docs/signers.md).
 - **In native browsers**, none of this is needed: use the official packages ([Web PKI](https://get.webpkiplugin.com/) and [WebSigner](https://websigner.softplan.com.br/)). In the plugin, under "Cripto Dispositivos" → "Opções personalizadas", add your distribution's p11-kit path. The "Tokens SafeNet" and "Dispositivos SafeSign AET" switches can stay off.
 
   | Distribution | Path |
